@@ -124,3 +124,12 @@
     font-family: var(--font-ibm-plex-sans);
   }
 }
+
+body {
+  pointer-events: auto !important;
+  touch-action: auto !important;
+}
+
+body.yarl__no_scroll {
+  overflow: auto !important;
+}

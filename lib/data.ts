@@ -12,9 +12,12 @@ export type Project = {
   role_description: string;
   site_url: string;
   repo_url: string;
+  ios_url?: string;
+  android_url?: string;
   tech_stacks: string[];
   isAvailable: boolean;
   type: string;
+  project_type: 'web' | 'mobile';
   images: string[];
 };
 
@@ -22,25 +25,67 @@ export const mySkills: Skill[] = [
   { name: "TypeScript", type: "Front-End" },
   { name: "JavaScript", type: "Front-End" },
   { name: "React", type: "Front-End" },
+  { name: "React Native", type: "Front-End" },
   { name: "Next.js", type: "Front-End" },
+  { name: "Flutter", type: "Front-End" },
+  { name: "Redux", type: "Front-End" },
   { name: "Tailwind CSS", type: "Front-End" },
   { name: "Framer Motion", type: "Front-End" },
   { name: "Laravel", type: "Back-End" },
   { name: "PHP", type: "Back-End" },
+  { name: "Node.js", type: "Back-End" },
+  { name: "Express.js", type: "Back-End" },
   { name: "MySQL", type: "Databases" },
   { name: "Firebase", type: "Databases" },
   { name: "MongoDB", type: "Databases" },
+  { name: "Nginx", type: "DevOps & Tooling" },
+  { name: "Cloudflare", type: "DevOps & Tooling" },
   { name: "Git", type: "DevOps & Tooling" },
   { name: "GitHub", type: "DevOps & Tooling" },
+  { name: "Docker", type: "DevOps & Tooling" },
   { name: "Vercel", type: "DevOps & Tooling" },
   { name: "VS Code", type: "DevOps & Tooling" },
-  { name: "React Native", type: "Familiar With" },
-  { name: "Flutter", type: "Familiar With" },
-  { name: "Node.js", type: "Familiar With" },
-  { name: "Express.js", type: "Familiar With" },
 ];
 
 export const myProjects: Project[] = [
+  {
+    id: Date.now() + Math.floor(Math.random() * 100000),
+    title: "Sklik - Branded URL Shortener & Analytics Platform",
+    short_description:
+      "A high-performance SaaS platform offering branded short links, custom domain routing, real-time click analytics, and role-based access control.",
+    description:
+      "sklik.id is a production URL shortener and link management SaaS platform built for campaigns, content tracking, and deep analytics. It enables users to convert long URLs into branded short links, attach custom domains, and monitor real-time traffic performance.",
+    role: "Full-Stack Developer",
+    role_description:
+      "I spearheaded the end-to-end full-stack architecture and implementation of the platform. On the backend, I engineered high-performance RESTful routing for link redirects, custom domain mapping, and data storage using Laravel and MySQL. On the frontend, I built responsive, real-time analytics dashboards and management interfaces with React and TypeScript. Additionally, I configured the production deployment infrastructure using Nginx reverse proxy and Cloudflare for CDN caching and SSL.",
+    site_url: "https://sklik.id",
+    repo_url: "",
+    tech_stacks: ["TypeScript", "React", "Laravel", "PHP", "MySQL", "Nginx", "Cloudflare", "Docker"],
+    isAvailable: true,
+    type: "company",
+    project_type: "web",
+    images: ['/projects/sklik/image-1.png', '/projects/sklik/image-2.png', '/projects/sklik/image-3.png', '/projects/sklik/image-4.png', '/projects/sklik/image-5.png', '/projects/sklik/image-6.png', '/projects/sklik/image-7.png', '/projects/sklik/image-8.png', '/projects/sklik/image-9.png'],
+  },
+  {
+    id: Date.now() + Math.floor(Math.random() * 100000),
+    title: "IDCPNS - Mobile App",
+    short_description:
+      "Mobile application for learning services, tryouts, and tutoring to prepare for the Indonesian civil service (CPNS) test and civil service academy tests.",
+    description:
+      "IDCPNS is an application offering learning services, tryouts, and tutoring to help you prepare for the Indonesian civil service (CPNS) test and civil service academy tests. IDCPNS also provides information, materials, questions, online tryouts, and free tutoring to help you prepare for the Indonesian civil service (CPNS) selection process and civil service academy tests.",
+    role: "Lead Full-Stack & Mobile Developer",
+    role_description:
+      "As the lead full-stack developer on this project, I was responsible for Directing daily task tracking, set sprint targets, and delegated feature modules tailored to team members' skill levels to maintain release momentum. I Ensured seamless synchronization between the core Laravel/React backend and the Flutter mobile app for user authentication, payment processing (Xendit/Midtrans), and assessment modules. I also took full ownership of the Flutter mobile codebase following team reallocations.",
+    site_url: "https://idcpns.com/",
+    repo_url: "",
+    ios_url: "https://apps.apple.com/pl/app/idcpns-tryout-bimbel-cpns/id6755351524",
+    android_url: "https://play.google.com/store/apps/details?id=com.idcpns.idcpns_app",
+    tech_stacks: ["Flutter", "Laravel", "PHP"],
+    isAvailable: true,
+    type: "company",
+    project_type: "mobile",
+    images: ['/projects/idcpns-mobile/image-1.jpeg', '/projects/idcpns-mobile/image-2.jpeg', '/projects/idcpns-mobile/image-3.jpeg', '/projects/idcpns-mobile/image-4.jpeg', '/projects/idcpns-mobile/image-5.jpeg', '/projects/idcpns-mobile/image-6.jpeg', '/projects/idcpns-mobile/image-7.jpeg'],
+  },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
     title: "SAMUJI - School Assessment & Exam Management System",
@@ -51,11 +96,12 @@ export const myProjects: Project[] = [
     role: "Front-End Developer",
     role_description:
       "I was responsible for the entire front-end architecture and development of the SAMUJI Platform. I developed all user interfaces and application logic for the five distinct user roles using React and TypeScript. I worked closely with back-end developer to define API requirements and integrate with the Laravel API.",
-    site_url: "https://ujian.eksam.id",
+    site_url: "https://ujian.eksam.cloud",
     repo_url: "",
     tech_stacks: ["TypeScript", "React", "Laravel", "PHP", "MySQL"],
-    isAvailable: false,
+    isAvailable: true,
     type: "company",
+    project_type: "web",
     images: ['/projects/samuji/image-1.png', '/projects/samuji/image-2.png', '/projects/samuji/image-3.png', '/projects/samuji/image-4.png', '/projects/samuji/image-5.png', '/projects/samuji/image-6.jpg'],
   },
   {
@@ -73,6 +119,7 @@ export const myProjects: Project[] = [
     tech_stacks: ["JavaScript", "React", "Laravel", "PHP", "MySQL"],
     isAvailable: true,
     type: "company",
+    project_type: "web",
     images: ['/projects/belajarpppk/image-1.png', '/projects/belajarpppk/image-2.png', '/projects/belajarpppk/image-3.png', '/projects/belajarpppk/image-4.png', '/projects/belajarpppk/image-5.png'],
   },
   {
@@ -90,7 +137,8 @@ export const myProjects: Project[] = [
     tech_stacks: ["JavaScript", "React", "Laravel", "PHP", "MySQL"],
     isAvailable: true,
     type: "company",
-    images: ['/projects/idcpns/image-1.png', '/projects/idcpns/image-2.png', '/projects/idcpns/image-3.png', '/projects/idcpns/image-4.png'],
+    project_type: "web",
+    images: ['/projects/idcpns/image-1.png', '/projects/idcpns/image-2.png', '/projects/idcpns/image-3.png', '/projects/idcpns/image-4.png', '/projects/idcpns/image-5.png'],
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
@@ -107,6 +155,7 @@ export const myProjects: Project[] = [
     tech_stacks: ["JavaScript", "React", "Laravel", "PHP", "MySQL"],
     isAvailable: true,
     type: "company",
+    project_type: "web",
     images: ['/projects/cms-belajarpppk/image-1.png', '/projects/cms-belajarpppk/image-2.png', '/projects/cms-belajarpppk/image-3.png', '/projects/cms-belajarpppk/image-4.png'],
   },
   {
@@ -124,6 +173,7 @@ export const myProjects: Project[] = [
     tech_stacks: ["JavaScript", "React", "Laravel", "PHP", "MySQL"],
     isAvailable: false,
     type: "company",
+    project_type: "web",
     images: ['/projects/cms-idcpns/image-1.png', '/projects/cms-idcpns/image-2.png', '/projects/cms-idcpns/image-3.png', '/projects/cms-idcpns/image-4.png'],
   },
   {
@@ -141,6 +191,7 @@ export const myProjects: Project[] = [
     tech_stacks: ["JavaScript", "React", "Laravel", "PHP", "MySQL"],
     isAvailable: false,
     type: "company",
+    project_type: "web",
     images: ['/projects/cms-eksam/image-1.png', '/projects/cms-eksam/image-2.png', '/projects/cms-eksam/image-3.png', '/projects/cms-eksam/image-4.png'],
   },
   {
@@ -158,6 +209,7 @@ export const myProjects: Project[] = [
     tech_stacks: ["JavaScript", "React", "Laravel", "PHP", "MySQL"],
     isAvailable: true,
     type: "company",
+    project_type: "web",
     images: ['/projects/jurham/image-1.png', '/projects/jurham/image-2.png', '/projects/jurham/image-3.png', '/projects/jurham/image-4.png', '/projects/jurham/image-5.png'],
   },
   {
@@ -175,6 +227,7 @@ export const myProjects: Project[] = [
     tech_stacks: ["JavaScript", "Next.js", "MongoDB"],
     isAvailable: true,
     type: "personal",
+    project_type: "web",
     images: ['/projects/meetup/image-1.png', '/projects/meetup/image-2.png', '/projects/meetup/image-3.png'],
   },
   {
@@ -192,6 +245,7 @@ export const myProjects: Project[] = [
     tech_stacks: ["JavaScript"],
     isAvailable: true,
     type: "personal",
+    project_type: "web",
     images: ['/projects/e-commerce-cart/image-1.png', '/projects/e-commerce-cart/image-2.png'],
   },
   {
@@ -209,6 +263,7 @@ export const myProjects: Project[] = [
     tech_stacks: ["JavaScript", "PHP", "MySQL"],
     isAvailable: false,
     type: "personal",
+    project_type: "web",
     images: ['/projects/hotelbooking/image-1.png', '/projects/hotelbooking/image-2.png', '/projects/hotelbooking/image-3.png', '/projects/hotelbooking/image-4.png', '/projects/hotelbooking/image-5.png', '/projects/hotelbooking/image-6.png'],
   },
 ];

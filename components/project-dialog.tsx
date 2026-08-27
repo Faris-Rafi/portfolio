@@ -20,6 +20,8 @@ import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { myProjects, Project } from "@/lib/data";
 import Image from "next/image";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 
 export default function ProjectDialog({
   isOpen,
@@ -33,9 +35,11 @@ export default function ProjectDialog({
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [count, setCount] = useState(0);
+  const [lbOpen, setLBOpen] = useState(false);
+  const [index, setIndex] = useState(0);
 
   const project: Project = myProjects.filter(
-    (project) => project.id == projectId
+    (project) => project.id == projectId,
   )[0];
 
   useEffect(() => {
@@ -50,6 +54,11 @@ export default function ProjectDialog({
       setCurrent(api.selectedScrollSnap() + 1);
     });
   }, [api]);
+
+  const handleImageClick = (imgIndex: number) => {
+    setIndex(imgIndex);
+    setLBOpen(true);
+  };
 
   return (
     <Dialog open={isOpen} onOpenChange={setOpen}>
@@ -68,12 +77,15 @@ export default function ProjectDialog({
               {project?.images.length > 0 ? (
                 project?.images.map((image, i) => (
                   <CarouselItem key={image}>
-                    <Image
-                      src={image}
-                      alt={`project-screenshot-${i + 1}`}
-                      width={500}
-                      height={208}
-                    />
+                    <div className="relative w-full aspect-video overflow-hidden rounded-lg bg-slate-900">
+                      <Image
+                        src={image}
+                        alt={`project-screenshot-${i + 1}`}
+                        fill
+                        className="h-full w-full object-contain object-center"
+                        onClick={() => handleImageClick(i)}
+                      />
+                    </div>
                   </CarouselItem>
                 ))
               ) : (
@@ -128,33 +140,84 @@ export default function ProjectDialog({
         </div>
 
         <DialogFooter>
-          {project?.site_url && project?.isAvailable ? (
-            <Button
-              className="mt-4"
-              onClick={() => {
-                window.open(project?.site_url, "_blank");
-              }}
-            >
-              View Site
-            </Button>
-          ) : (
-            <Button variant="secondary" className="mt-4" disabled>
-              Site Unavailable
-            </Button>
+          {project?.project_type === "mobile" && (
+            <>
+              {project?.isAvailable ? (
+                <>
+                  {project?.ios_url && (
+                    <Button
+                      variant="secondary"
+                      className="mt-4"
+                      onClick={() => {
+                        window.open(project?.ios_url, "_blank");
+                      }}
+                    >
+                      Download iOS
+                    </Button>
+                  )}
+                  {project?.android_url && (
+                    <Button
+                      className="mt-4"
+                      onClick={() => {
+                        window.open(project?.android_url, "_blank");
+                      }}
+                    >
+                      Download Android
+                    </Button>
+                  )}
+                </>
+              ) : (
+                <Button variant="secondary" className="mt-4" disabled>
+                  App Unavailable
+                </Button>
+              )}
+            </>
           )}
-          {project?.repo_url && (
-            <Button
-              variant="outline"
-              className="mt-4"
-              onClick={() => {
-                window.open(project?.repo_url, "_blank");
-              }}
-            >
-              View Repo
-            </Button>
+
+          {project?.project_type === "web" && (
+            <>
+              {project?.site_url && project?.isAvailable ? (
+                <Button
+                  className="mt-4"
+                  onClick={() => {
+                    window.open(project?.site_url, "_blank");
+                  }}
+                >
+                  View Site
+                </Button>
+              ) : (
+                <Button variant="secondary" className="mt-4" disabled>
+                  Site Unavailable
+                </Button>
+              )}
+              {project?.repo_url && (
+                <Button
+                  variant="outline"
+                  className="mt-4"
+                  onClick={() => {
+                    window.open(project?.repo_url, "_blank");
+                  }}
+                >
+                  View Repo
+                </Button>
+              )}
+            </>
           )}
         </DialogFooter>
       </DialogContent>
+
+      {lbOpen && (
+        <Lightbox
+          open={lbOpen}
+          close={() => setLBOpen(false)}
+          index={index}
+          slides={project?.images.map((src) => ({ src }))}
+          on={{
+            // Keeps state in sync if the user swipes/navigates inside the lightbox
+            view: ({ index }) => setIndex(index),
+          }}
+        />
+      )}
     </Dialog>
   );
 }

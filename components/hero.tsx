@@ -2,6 +2,7 @@
 
 import { ArrowDown, Github, Linkedin, LucideIcon, Mail } from "lucide-react";
 import { motion } from "framer-motion";
+import { Button } from "./ui/button";
 
 type SosmedLink = {
   icon: LucideIcon;
@@ -17,11 +18,14 @@ export default function Hero() {
       href: "https://www.linkedin.com/in/muhammad-faris-rafi-230a2022b/",
       label: "LinkedIn",
     },
-    { icon: Mail, href: "mailto:farisrafi048@gmail.com", label: "Email" },
+    { icon: Mail, href: "mailto:mfarisrafi048@gmail.com", label: "Email" },
   ];
 
   return (
-    <section className="flex justify-center items-center min-h-80 w-full pt-5">
+    <section
+      id="hero-section"
+      className="flex justify-center items-center min-h-80 w-full pt-28"
+    >
       <div className="max-w-7xl px-9 py-5 mt-20 mb-32">
         <div className="w-full text-center">
           <motion.h1
@@ -59,6 +63,28 @@ export default function Hero() {
             </a>
           ))}
         </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1.2, y: 0 }}
+          transition={{ duration: 0.6, delay: 1 }}
+          className="flex gap-6 justify-center mt-20 animate-fade-in [animation-delay:0.8s]"
+        >
+          <Button
+            variant="outline"
+            className="px-8 py-6"
+            onClick={() => (window.location.href = "#projects-section")}
+          >
+            View Work
+          </Button>
+          <Button
+            className="px-8 py-6"
+            onClick={() => (window.location.href = "#contact-section")}
+          >
+            Contact Me
+          </Button>
+        </motion.div>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

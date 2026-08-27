@@ -84,7 +84,7 @@ export default function About() {
       const data = await response.json();
       setContributionData(
         data.data.user.contributionsCollection.contributionCalendar
-          .totalContributions
+          .totalContributions,
       );
       setLoading(false);
       return;
@@ -210,10 +210,10 @@ export default function About() {
                     ))}
                   </CardContent>
                 </Card>
-              )
+              ),
             )}
           </div>
-          <div className="w-full mt-10">
+          {/* <div className="w-full mt-10">
             <p>
               <span className="font-bold">Also familiar with :</span>{" "}
               {mySkills
@@ -222,7 +222,7 @@ export default function About() {
                   <span key={i}>{skill.name}, </span>
                 ))}
             </p>
-          </div>
+          </div> */}
         </motion.div>
       </div>
     </section>

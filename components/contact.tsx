@@ -12,9 +12,13 @@ import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
-import { Linkedin, Mail } from "lucide-react";
+import { InfoIcon, Linkedin, Loader2, Mail } from "lucide-react";
 import Form from "next/form";
 import { useState } from "react";
+import { useForm, ValidationError } from "@formspree/react";
+import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
+import { Toaster } from "./ui/sonner";
+import { toast } from "sonner";
 import {
   capitalizeFirst,
   getObjectEmptyKeys,
@@ -36,12 +40,19 @@ export default function Contact() {
     message: "",
   });
 
-  const handleSubmit = async (queryData: FormData) => {
+  const [state, handleSubmit] = useForm(
+    process.env.NEXT_PUBLIC_FORMSPREE_ID || "",
+  );
+
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+
     const data = {
-      name: queryData.get("name")?.toString(),
-      email: queryData.get("email")?.toString(),
-      subject: queryData.get("subject")?.toString(),
-      message: queryData.get("message")?.toString(),
+      name: formData.get("name")?.toString(),
+      email: formData.get("email")?.toString(),
+      subject: formData.get("subject")?.toString(),
+      message: formData.get("message")?.toString(),
     };
 
     if (objectHasEmptyValue(data)) {
@@ -54,21 +65,30 @@ export default function Contact() {
       return;
     }
 
-    const response = await fetch("api/send", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-    });
-    setErrorMessages({
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    });
+    try {
+      await handleSubmit(data);
+      toast.success("Thanks! Your message has been sent successfully.", {
+        position: "top-right",
+      });
+    } catch (error) {
+      console.error(error);
+
+      toast.error("Something went wrong. Please try emailing me directly.", {
+        position: "top-right",
+      });
+    } finally {
+      setErrorMessages({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    }
   };
 
   const MessageForm = () => {
     return (
-      <Form action={handleSubmit}>
+      <Form action={""} onSubmit={handleFormSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
           <div className="flex flex-col gap-2">
             <Label htmlFor="name">Name</Label>
@@ -111,8 +131,9 @@ export default function Contact() {
           />
           <small className="text-red-600">{errorMessages.message}</small>
         </div>
-        <Button className="w-full" type="submit">
-          Send Message
+        <Button className="w-full" type="submit" disabled={state.submitting}>
+          Send Message{" "}
+          {state.submitting && <Loader2 className="animate-spin" />}
         </Button>
       </Form>
     );
@@ -135,7 +156,7 @@ export default function Contact() {
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "all" }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.4, ease: "easeOut" }}
           className="grid md:grid-cols-[3fr_1fr] items-center gap-4 mt-20"
         >
@@ -152,20 +173,20 @@ export default function Contact() {
             </CardContent>
           </Card>
           <div className="flex flex-col">
-            <h4 className="text-2xl font-bold text-center mb-10">
+            <h4 className="text-2xl font-bold text-center mb-5 mb:mb-10">
               Or Reach Me Directly
             </h4>
             <Card
               className="transition-all duration-300 hover:border-primary hover:shadow-lg hover:shadow-[#004a4b] cursor-pointer mb-6"
               onClick={() => {
-                window.open("mailto:farisrafi048@gmail.com", "_blank");
+                window.open("mailto:mfarisrafi048@gmail.com", "_blank");
               }}
             >
               <CardContent className="flex items-center gap-4">
                 <Mail />
                 <div className="flex flex-col">
                   <p className="text-muted-foreground">Email</p>
-                  <p>farisrafi048@gmail.com</p>
+                  <p>mfarisrafi048@gmail.com</p>
                 </div>
               </CardContent>
             </Card>
@@ -174,7 +195,7 @@ export default function Contact() {
               onClick={() => {
                 window.open(
                   "https://www.linkedin.com/in/muhammad-faris-rafi-230a2022b/",
-                  "_blank"
+                  "_blank",
                 );
               }}
             >
@@ -189,6 +210,8 @@ export default function Contact() {
           </div>
         </motion.div>
       </div>
+
+      <Toaster />
     </section>
   );
 }

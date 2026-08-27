@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Card, CardContent } from "./ui/card";
 import { Placeholder } from "./ui/placeholder";
 import { Button } from "./ui/button";
@@ -13,7 +12,6 @@ import useWindowSize from "@/hooks/useWindowSize";
 import Image from "next/image";
 
 export default function Projects() {
-  const [tab, setTab] = useState("company");
   const [projectId, setProjectId] = useState<number>(0);
   const [isProjectOpen, setProjectOpen] = useState(false);
   const [itemsToShow, setItemsToShow] = useState(9);
@@ -45,85 +43,116 @@ export default function Projects() {
     }
   };
 
-  const projectCards = (type: string) => {
-    return myProjects
-      .filter((project) => project.type == type)
-      .slice(0, itemsToShow)
-      .map((project) => (
-        <motion.div
-          key={project.id}
-          variants={{
-            hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0 },
-          }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="flex"
+  const projectCards = () => {
+    return myProjects.slice(0, itemsToShow).map((project) => (
+      <motion.div
+        key={project.id}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className="flex"
+      >
+        <Card
+          className="transition-all duration-300 hover:border-primary hover:shadow-lg hover:shadow-[#004a4b] hover:scale-110 cursor-pointer"
+          onClick={() => handleProjectOpen(project.id)}
         >
-          <Card
-            className="transition-all duration-300 hover:border-primary hover:shadow-lg hover:shadow-[#004a4b] hover:scale-110 cursor-pointer"
-            onClick={() => handleProjectOpen(project.id)}
-          >
-            <CardContent className="flex flex-col flex-grow h-full">
-              {project.images[0] ? (
+          <CardContent className="flex flex-col flex-grow h-full">
+            {project.images[0] ? (
+              <div className="relative w-full aspect-video overflow-hidden rounded-lg bg-slate-900">
                 <Image
                   src={project.images[0]}
                   alt="project-thumbnail"
-                  width={500}
-                  height={208}
+                  fill
+                  className="h-full w-full object-contain object-center"
                 />
-              ) : (
-                <Placeholder className="border border-black stroke-black dark:stroke-neutral-100/20 w-full h-52" />
+              </div>
+            ) : (
+              <Placeholder className="border border-black stroke-black dark:stroke-neutral-100/20 w-full h-52" />
+            )}
+            <div className="flex-grow">
+              <p className="my-2 font-bold">{project.title}</p>
+              <small className="text-muted-foreground">
+                {project.short_description}
+              </small>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 mt-4">
+              {project.tech_stacks.map((tech, i) => (
+                <Badge
+                  key={i}
+                  className="px-3 py-1 rounded-full"
+                  variant="muted"
+                >
+                  {tech}
+                </Badge>
+              ))}
+            </div>
+            <div
+              className={`grid ${project.repo_url || (project?.ios_url && project?.android_url && "grid-cols-2")} gap-4 mt-5`}
+            >
+              {project?.project_type === "mobile" && (
+                <>
+                  {project?.isAvailable ? (
+                    <>
+                      {project?.ios_url && (
+                        <Button
+                          variant="secondary"
+                          onClick={() => {
+                            window.open(project?.ios_url, "_blank");
+                          }}
+                        >
+                          Download iOS
+                        </Button>
+                      )}
+                      {project?.android_url && (
+                        <Button
+                          onClick={() => {
+                            window.open(project?.android_url, "_blank");
+                          }}
+                        >
+                          Download Android
+                        </Button>
+                      )}
+                    </>
+                  ) : (
+                    <Button variant="secondary" className="mt-4" disabled>
+                      App Unavailable
+                    </Button>
+                  )}
+                </>
               )}
-              <div className="flex-grow">
-                <p className="my-2 font-bold">{project.title}</p>
-                <small className="text-muted-foreground">
-                  {project.short_description}
-                </small>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 mt-4">
-                {project.tech_stacks.map((tech, i) => (
-                  <Badge
-                    key={i}
-                    className="px-3 py-1 rounded-full"
-                    variant="muted"
-                  >
-                    {tech}
-                  </Badge>
-                ))}
-              </div>
-              <div
-                className={`grid ${
-                  project.repo_url && "grid-cols-2"
-                } gap-4 mt-5`}
-              >
-                {project.site_url && project.isAvailable ? (
-                  <Button
-                    onClick={() => {
-                      window.open(project.site_url, "_blank");
-                    }}
-                  >
-                    View Site
-                  </Button>
-                ) : (
-                  <Button variant="secondary" disabled>
-                    Site Unavailable
-                  </Button>
-                )}
-                {project.repo_url && (
-                  <Button
-                    variant="outline"
-                    onClick={() => {
-                      window.open(project.repo_url, "_blank");
-                    }}
-                  >
-                    View Repo
-                  </Button>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
-      ));
+
+              {project?.project_type === "web" && (
+                <>
+                  {project.site_url && project.isAvailable ? (
+                    <Button
+                      onClick={() => {
+                        window.open(project.site_url, "_blank");
+                      }}
+                    >
+                      View Site
+                    </Button>
+                  ) : (
+                    <Button variant="secondary" disabled>
+                      Site Unavailable
+                    </Button>
+                  )}
+                  {project.repo_url && (
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        window.open(project.repo_url, "_blank");
+                      }}
+                    >
+                      View Repo
+                    </Button>
+                  )}
+                </>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </motion.div>
+    ));
   };
 
   return (
@@ -140,75 +169,27 @@ export default function Projects() {
             Featured Projects
           </motion.h2>
         </div>
-        <Tabs
-          defaultValue="company-projects"
-          className="flex justify-center items-center mt-20 w-full"
-        >
+        <div className="flex justify-center items-center mt-20 w-full">
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "all" }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
+            variants={{
+              hidden: { opacity: 0 },
+              visible: {
+                opacity: 1,
+                transition: {
+                  staggerChildren: 0.2,
+                },
+              },
+            }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full"
           >
-            <TabsList className="py-4">
-              <TabsTrigger
-                value="company-projects"
-                className="py-4 px-2"
-                onClick={() => setTab("company")}
-              >
-                Company Projects
-              </TabsTrigger>
-              <TabsTrigger
-                value="personal-projects"
-                className="py-4 px-2"
-                onClick={() => setTab("personal")}
-              >
-                Personal Projects
-              </TabsTrigger>
-            </TabsList>
+            {projectCards()}
           </motion.div>
-          <TabsContent value="company-projects">
-            <motion.div
-              variants={{
-                hidden: { opacity: 0 },
-                visible: {
-                  opacity: 1,
-                  transition: {
-                    staggerChildren: 0.2,
-                  },
-                },
-              }}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10 w-full"
-            >
-              {projectCards("company")}
-            </motion.div>
-          </TabsContent>
-          <TabsContent value="personal-projects">
-            <motion.div
-              variants={{
-                hidden: { opacity: 0 },
-                visible: {
-                  opacity: 1,
-                  transition: {
-                    staggerChildren: 0.2,
-                  },
-                },
-              }}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10 w-full"
-            >
-              {projectCards("personal")}
-            </motion.div>
-          </TabsContent>
-        </Tabs>
+        </div>
 
-        {myProjects.filter((project) => project.type == tab).length >
-          itemsToShow && (
+        {myProjects.length > itemsToShow && (
           <div className="flex justify-center items-center mt-10">
             <Button variant="outline" className="p-6" onClick={handleShowMore}>
               Show More
