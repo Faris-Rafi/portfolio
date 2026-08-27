@@ -129,7 +129,7 @@ export default function About() {
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "all" }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.4, ease: "easeOut" }}
           className="flex flex-col md:flex-row justify-center items-center w-full mt-20"
         >
@@ -186,7 +186,7 @@ export default function About() {
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "all" }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.4, ease: "easeOut" }}
           className="flex flex-col justify-center items-center w-full mt-10"
         >
