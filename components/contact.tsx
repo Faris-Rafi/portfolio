@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import {
   Card,
   CardContent,
@@ -12,11 +13,10 @@ import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
-import { InfoIcon, Linkedin, Loader2, Mail } from "lucide-react";
+import { Linkedin, Loader2, Mail } from "lucide-react";
 import Form from "next/form";
 import { useState } from "react";
-import { useForm, ValidationError } from "@formspree/react";
-import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
+import { useForm } from "@formspree/react";
 import { Toaster } from "./ui/sonner";
 import { toast } from "sonner";
 import {
@@ -33,6 +33,7 @@ type MessageForm = {
 };
 
 export default function Contact() {
+  const t = useTranslations();
   const [errorMessages, setErrorMessages] = useState<MessageForm>({
     name: "",
     email: "",
@@ -59,7 +60,7 @@ export default function Contact() {
       getObjectEmptyKeys(data).map((value) => {
         setErrorMessages((prev) => ({
           ...prev,
-          [value]: `${capitalizeFirst(value)} cannot be empty`,
+          [value]: `${capitalizeFirst(value)} ${t("contact.form_card.unvalidated")}`,
         }));
       });
       return;
@@ -67,13 +68,13 @@ export default function Contact() {
 
     try {
       await handleSubmit(data);
-      toast.success("Thanks! Your message has been sent successfully.", {
+      toast.success(t("contact.form_card.success"), {
         position: "top-right",
       });
     } catch (error) {
       console.error(error);
 
-      toast.error("Something went wrong. Please try emailing me directly.", {
+      toast.error(t("contact.form_card.error"), {
         position: "top-right",
       });
     } finally {
@@ -91,20 +92,20 @@ export default function Contact() {
       <Form action={""} onSubmit={handleFormSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor="name">{t("contact.form_card.name")}</Label>
             <Input
               type="text"
-              placeholder="Your full name"
+              placeholder={t("common.your_full_name")}
               id="name"
               name="name"
             />
             <small className="text-red-600">{errorMessages.name}</small>
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">{t("contact.form_card.email")}</Label>
             <Input
               type="email"
-              placeholder="your.email@example.com"
+              placeholder={t("common.your_email")}
               id="email"
               name="email"
             />
@@ -112,27 +113,27 @@ export default function Contact() {
           </div>
         </div>
         <div className="flex flex-col gap-2 mb-6">
-          <Label htmlFor="subject">Subject</Label>
+          <Label htmlFor="subject">{t("contact.form_card.subject")}</Label>
           <Input
             type="text"
-            placeholder="What's this about?"
+            placeholder={t("common.about_subject")}
             id="subject"
             name="subject"
           />
           <small className="text-red-600">{errorMessages.subject}</small>
         </div>
         <div className="flex flex-col gap-2 mb-6">
-          <Label htmlFor="message">Message</Label>
+          <Label htmlFor="message">{t("contact.form_card.message")}</Label>
           <Textarea
             rows={5}
-            placeholder="Tell me about your project, ideas, or just say hello..."
+            placeholder={t("common.project_message")}
             id="message"
             name="message"
           />
           <small className="text-red-600">{errorMessages.message}</small>
         </div>
         <Button className="w-full" type="submit" disabled={state.submitting}>
-          Send Message{" "}
+          {t("contact.form_card.button")}{" "}
           {state.submitting && <Loader2 className="animate-spin" />}
         </Button>
       </Form>
@@ -150,7 +151,7 @@ export default function Contact() {
             transition={{ duration: 0.4, ease: "easeOut" }}
             className="text-4xl md:text-5xl font-semibold"
           >
-            Contact Me
+            {t("contact.title")}
           </motion.h2>
         </div>
         <motion.div
@@ -162,11 +163,10 @@ export default function Contact() {
         >
           <Card>
             <CardHeader>
-              <CardTitle className="text-2xl">Send a Message</CardTitle>
-              <CardDescription>
-                Fill out the form below and I&apos;ll get back to you as soon as
-                possible.
-              </CardDescription>
+              <CardTitle className="text-2xl">
+                {t("contact.form_card.title")}
+              </CardTitle>
+              <CardDescription>{t("contact.form_card.subtitle")}</CardDescription>
             </CardHeader>
             <CardContent>
               <MessageForm />
@@ -174,7 +174,7 @@ export default function Contact() {
           </Card>
           <div className="flex flex-col">
             <h4 className="text-2xl font-bold text-center mb-5 mb:mb-10">
-              Or Reach Me Directly
+              {t("contact.direct.title")}
             </h4>
             <Card
               className="transition-all duration-300 hover:border-primary hover:shadow-lg hover:shadow-[#004a4b] cursor-pointer mb-6"

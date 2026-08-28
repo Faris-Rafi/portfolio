@@ -5,6 +5,7 @@ export type Skill = {
 
 export type Project = {
   id: number;
+  key: string;
   title: string;
   short_description: string;
   description: string;
@@ -50,14 +51,15 @@ export const mySkills: Skill[] = [
 export const myProjects: Project[] = [
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
-    title: "Sklik - Branded URL Shortener & Analytics Platform",
+    key: "sklik",
+    title: "Sklik - Platform Pemendek URL Bermerek & Analitik",
     short_description:
-      "A high-performance SaaS platform offering branded short links, custom domain routing, real-time click analytics, and role-based access control.",
+      "Platform SaaS berperforma tinggi yang menawarkan tautan pendek bermerek, routing domain khusus, analitik klik real-time, dan kontrol akses berbasis peran.",
     description:
-      "sklik.id is a production URL shortener and link management SaaS platform built for campaigns, content tracking, and deep analytics. It enables users to convert long URLs into branded short links, attach custom domains, and monitor real-time traffic performance.",
+      "sklik.id adalah platform SaaS produksi untuk pemendek URL dan manajemen tautan yang dibangun untuk kampanye, pelacakan konten, dan analitik mendalam. Platform ini memungkinkan pengguna mengubah URL panjang menjadi tautan pendek bermerek, menambahkan domain khusus, dan memantau performa lalu lintas secara real-time.",
     role: "Full-Stack Developer",
     role_description:
-      "I spearheaded the end-to-end full-stack architecture and implementation of the platform. On the backend, I engineered high-performance RESTful routing for link redirects, custom domain mapping, and data storage using Laravel and MySQL. On the frontend, I built responsive, real-time analytics dashboards and management interfaces with React and TypeScript. Additionally, I configured the production deployment infrastructure using Nginx reverse proxy and Cloudflare for CDN caching and SSL.",
+      "Saya memimpin arsitektur dan implementasi full-stack dari platform ini. Di sisi backend, saya merancang routing RESTful yang cepat untuk redirect tautan, pemetaan domain khusus, dan penyimpanan data menggunakan Laravel dan MySQL. Di sisi frontend, saya membangun dashboard analitik real-time dan antarmuka manajemen yang responsif dengan React dan TypeScript. Selain itu, saya juga mengonfigurasi infrastruktur deployment produksi menggunakan reverse proxy Nginx dan Cloudflare untuk caching CDN dan SSL.",
     site_url: "https://sklik.id",
     repo_url: "",
     tech_stacks: ["TypeScript", "React", "Laravel", "PHP", "MySQL", "Nginx", "Cloudflare", "Docker"],
@@ -68,14 +70,15 @@ export const myProjects: Project[] = [
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
-    title: "IDCPNS - Mobile App",
+    key: "idcpns_mobile",
+    title: "IDCPNS - Aplikasi Mobile",
     short_description:
-      "Mobile application for learning services, tryouts, and tutoring to prepare for the Indonesian civil service (CPNS) test and civil service academy tests.",
+      "Aplikasi mobile untuk layanan belajar, tryout, dan bimbingan untuk mempersiapkan ujian CPNS dan tes akademi pegawai negeri.",
     description:
-      "IDCPNS is an application offering learning services, tryouts, and tutoring to help you prepare for the Indonesian civil service (CPNS) test and civil service academy tests. IDCPNS also provides information, materials, questions, online tryouts, and free tutoring to help you prepare for the Indonesian civil service (CPNS) selection process and civil service academy tests.",
+      "IDCPNS adalah aplikasi yang menyediakan layanan belajar, tryout, dan bimbingan untuk membantu Anda mempersiapkan ujian CPNS dan tes akademi pegawai negeri. IDCPNS juga menyediakan informasi, materi, soal, tryout online, dan bimbingan gratis untuk membantu Anda mempersiapkan proses seleksi CPNS dan tes akademi pegawai negeri.",
     role: "Lead Full-Stack & Mobile Developer",
     role_description:
-      "As the lead full-stack developer on this project, I was responsible for Directing daily task tracking, set sprint targets, and delegated feature modules tailored to team members' skill levels to maintain release momentum. I Ensured seamless synchronization between the core Laravel/React backend and the Flutter mobile app for user authentication, payment processing (Xendit/Midtrans), and assessment modules. I also took full ownership of the Flutter mobile codebase following team reallocations.",
+      "Sebagai lead full-stack developer pada proyek ini, saya bertanggung jawab atas pemantauan tugas harian, penetapan target sprint, dan pembagian modul fitur sesuai kemampuan masing-masing anggota tim agar momentum rilis tetap terjaga. Saya memastikan sinkronisasi yang mulus antara backend Laravel/React dan aplikasi mobile Flutter untuk autentikasi pengguna, pemrosesan pembayaran (Xendit/Midtrans), dan modul penilaian. Saya juga mengambil alih penuh pengembangan kodebase aplikasi mobile Flutter setelah ada realokasi tim.",
     site_url: "https://idcpns.com/",
     repo_url: "",
     ios_url: "https://apps.apple.com/pl/app/idcpns-tryout-bimbel-cpns/id6755351524",
@@ -88,14 +91,15 @@ export const myProjects: Project[] = [
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
-    title: "SAMUJI - School Assessment & Exam Management System",
+    key: "samuji",
+    title: "SAMUJI - Sistem Manajemen Penilaian & Ujian Sekolah",
     short_description:
-      "A web-based and mobile exam platform designed specifically for the needs of schools in Indonesia.",
+      "Platform ujian berbasis web dan mobile yang dirancang khusus untuk kebutuhan sekolah di Indonesia.",
     description:
-      "SAMUJI is a web-based and mobile exam platform designed specifically for the needs of schools in Indonesia. With SAMUJI, teachers cancreate exam questions, set timings, monitor students, and obtain scores automatically.",
+      "SAMUJI adalah platform ujian berbasis web dan mobile yang dirancang khusus untuk kebutuhan sekolah di Indonesia. Dengan SAMUJI, guru dapat membuat soal ujian, mengatur jadwal, memantau siswa, dan memperoleh nilai secara otomatis.",
     role: "Front-End Developer",
     role_description:
-      "I was responsible for the entire front-end architecture and development of the SAMUJI Platform. I developed all user interfaces and application logic for the five distinct user roles using React and TypeScript. I worked closely with back-end developer to define API requirements and integrate with the Laravel API.",
+      "Saya bertanggung jawab atas seluruh arsitektur dan pengembangan front-end platform SAMUJI. Saya mengembangkan seluruh antarmuka pengguna dan logika aplikasi untuk lima peran pengguna yang berbeda menggunakan React dan TypeScript. Saya bekerja sama erat dengan developer backend untuk menentukan kebutuhan API dan mengintegrasikannya dengan API Laravel.",
     site_url: "https://ujian.eksam.cloud",
     repo_url: "",
     tech_stacks: ["TypeScript", "React", "Laravel", "PHP", "MySQL"],
@@ -106,14 +110,15 @@ export const myProjects: Project[] = [
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
-    title: "BelajarPPPK - E-Learning Platform",
+    key: "belajarpppk",
+    title: "BelajarPPPK - Platform E-Learning",
     short_description:
-      "Website for learning services, tryouts, and tutoring to prepare for the Indonesian civil service (PPPK) test.",
+      "Website untuk layanan belajar, tryout, dan bimbingan untuk mempersiapkan ujian PPPK Indonesia.",
     description:
-      "BELAJARPPPK is a website offering learning services, tryouts, and tutoring to help you prepare for the Indonesian civil service (PPPK) test. BELAJARPPPK also provides information, materials, questions, online tryouts, and free tutoring to help you prepare for the Indonesian civil service (PPPK) selection process.",
+      "BELAJARPPPK adalah website yang menawarkan layanan belajar, tryout, dan bimbingan untuk membantu Anda mempersiapkan ujian PPPK Indonesia. BELAJARPPPK juga menyediakan informasi, materi, soal, tryout online, dan bimbingan gratis untuk membantu Anda mempersiapkan proses seleksi pegawai pemerintah dengan perjanjian kerja (PPPK).",
     role: "Full-Stack Developer",
     role_description:
-      "As the full-stack developer on this project, I was responsible for the entire development lifecycle. This included architecting and building the React front-end, developing the back-end API and database structure, and critically, integrating a third-party payment gateway to handle all transactions.",
+      "Sebagai full-stack developer pada proyek ini, saya bertanggung jawab atas seluruh siklus pengembangan. Ini mencakup merancang dan membangun front-end React, mengembangkan API backend dan struktur database, serta yang paling penting, mengintegrasikan gateway pembayaran pihak ketiga untuk menangani semua transaksi.",
     site_url: "https://belajarpppk.com/",
     repo_url: "",
     tech_stacks: ["JavaScript", "React", "Laravel", "PHP", "MySQL"],
@@ -124,14 +129,15 @@ export const myProjects: Project[] = [
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
-    title: "IDCPNS - E-Learning Platform",
+    key: "idcpns",
+    title: "IDCPNS - Platform E-Learning",
     short_description:
-      "Website for learning services, tryouts, and tutoring to prepare for the Indonesian civil service (CPNS) test and civil service academy tests.",
+      "Website untuk layanan belajar, tryout, dan bimbingan untuk mempersiapkan ujian CPNS dan tes akademi pegawai negeri.",
     description:
-      "IDCPNS is a website offering learning services, tryouts, and tutoring to help you prepare for the Indonesian civil service (CPNS) test and civil service academy tests. IDCPNS also provides information, materials, questions, online tryouts, and free tutoring to help you prepare for the Indonesian civil service (CPNS) selection process and civil service academy tests.",
+      "IDCPNS adalah website yang menawarkan layanan belajar, tryout, dan bimbingan untuk membantu Anda mempersiapkan ujian CPNS dan tes akademi pegawai negeri. IDCPNS juga menyediakan informasi, materi, soal, tryout online, dan bimbingan gratis untuk membantu Anda mempersiapkan proses seleksi CPNS dan tes akademi pegawai negeri.",
     role: "Full-Stack Developer",
     role_description:
-      "As the full-stack developer on this project, I was responsible for the entire development lifecycle. This included architecting and building the React front-end, developing the back-end API and database structure, and critically, integrating a third-party payment gateway to handle all transactions.",
+      "Sebagai full-stack developer pada proyek ini, saya bertanggung jawab atas seluruh siklus pengembangan. Ini mencakup merancang dan membangun front-end React, mengembangkan API backend dan struktur database, serta yang paling penting, mengintegrasikan gateway pembayaran pihak ketiga untuk menangani semua transaksi.",
     site_url: "https://idcpns.com/",
     repo_url: "",
     tech_stacks: ["JavaScript", "React", "Laravel", "PHP", "MySQL"],
@@ -142,14 +148,15 @@ export const myProjects: Project[] = [
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
-    title: "BelajarPPPK - Admin & Content Management System",
+    key: "cms_belajarpppk",
+    title: "BelajarPPPK - Admin & Sistem Manajemen Konten",
     short_description:
-      "A content management system built for BelajarPPPK Website.",
+      "Sistem manajemen konten yang dibangun untuk Website BelajarPPPK.",
     description:
-      "A content management system built for BelajarPPPK Websites. BELAJARPPPK is a website offering learning services, tryouts, and tutoring to help you prepare for the Indonesian civil service (PPPK) test.",
+      "Sistem manajemen konten yang dibangun untuk Website BelajarPPPK. BELAJARPPPK adalah website yang menawarkan layanan belajar, tryout, dan bimbingan untuk membantu Anda mempersiapkan ujian PPPK Indonesia.",
     role: "Full-Stack Developer",
     role_description:
-      "As the full-stack developer on this project, I was responsible for the entire development lifecycle. My work involved designing the database schema to manage all platform content, building the back-end API with PHP and Laravel to handle all CRUD (Create, Read, Update, Delete) operations, and developing a responsive and intuitive user interface with React for the administrators.",
+      "Sebagai full-stack developer pada proyek ini, saya bertanggung jawab atas seluruh siklus pengembangan. Pekerjaan saya meliputi merancang skema database untuk mengelola semua konten platform, membangun API backend dengan PHP dan Laravel untuk menangani semua operasi CRUD (Create, Read, Update, Delete), serta mengembangkan antarmuka pengguna yang responsif dan intuitif dengan React untuk administrator.",
     site_url: "",
     repo_url: "",
     tech_stacks: ["JavaScript", "React", "Laravel", "PHP", "MySQL"],
@@ -160,14 +167,15 @@ export const myProjects: Project[] = [
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
-    title: "IDCPNS - Admin & Content Management System",
+    key: "cms_idcpns",
+    title: "IDCPNS - Admin & Sistem Manajemen Konten",
     short_description:
-      "A content management system built for IDCPNS Website.",
+      "Sistem manajemen konten yang dibangun untuk Website IDCPNS.",
     description:
-      "A content management system built for IDCPNS Websites. IDCPNS is a website offering learning services, tryouts, and tutoring to help you prepare for the Indonesian civil service (CPNS) test and civil service academy tests.",
+      "Sistem manajemen konten yang dibangun untuk Website IDCPNS. IDCPNS adalah website yang menawarkan layanan belajar, tryout, dan bimbingan untuk membantu Anda mempersiapkan ujian CPNS dan tes akademi pegawai negeri.",
     role: "Full-Stack Developer",
     role_description:
-      "As the full-stack developer on this project, I was responsible for the entire development lifecycle. My work involved designing the database schema to manage all platform content, building the back-end API with PHP and Laravel to handle all CRUD (Create, Read, Update, Delete) operations, and developing a responsive and intuitive user interface with React for the administrators.",
+      "Sebagai full-stack developer pada proyek ini, saya bertanggung jawab atas seluruh siklus pengembangan. Pekerjaan saya meliputi merancang skema database untuk mengelola semua konten platform, membangun API backend dengan PHP dan Laravel untuk menangani semua operasi CRUD (Create, Read, Update, Delete), serta mengembangkan antarmuka pengguna yang responsif dan intuitif dengan React untuk administrator.",
     site_url: "",
     repo_url: "",
     tech_stacks: ["JavaScript", "React", "Laravel", "PHP", "MySQL"],
@@ -178,14 +186,15 @@ export const myProjects: Project[] = [
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
-    title: "EKSAM - Admin & Content Management System",
+    key: "cms_eksam",
+    title: "EKSAM - Admin & Sistem Manajemen Konten",
     short_description:
-      "A content management system built for EKSAM Website.",
+      "Sistem manajemen konten yang dibangun untuk Website EKSAM.",
     description:
-      "A content management system built for EKSAM Websites. EKSAM is a learning service platform that aims to be your best learning companion in your chosen field, with a mission to provide high-quality learning materials with accurate relevance.",
+      "Sistem manajemen konten yang dibangun untuk Website EKSAM. EKSAM adalah platform layanan pembelajaran yang bertujuan menjadi pendamping belajar terbaik di bidang pilihan Anda, dengan misi menyediakan materi pembelajaran berkualitas tinggi yang relevan dan akurat.",
     role: "Full-Stack Developer",
     role_description:
-      "As the full-stack developer on this project, I was responsible for the entire development lifecycle. My work involved designing the database schema to manage all platform content, building the back-end API with PHP and Laravel to handle all CRUD (Create, Read, Update, Delete) operations, and developing a responsive and intuitive user interface with React for the administrators.",
+      "Sebagai full-stack developer pada proyek ini, saya bertanggung jawab atas seluruh siklus pengembangan. Pekerjaan saya meliputi merancang skema database untuk mengelola semua konten platform, membangun API backend dengan PHP dan Laravel untuk menangani semua operasi CRUD (Create, Read, Update, Delete), serta mengembangkan antarmuka pengguna yang responsif dan intuitif dengan React untuk administrator.",
     site_url: "",
     repo_url: "",
     tech_stacks: ["JavaScript", "React", "Laravel", "PHP", "MySQL"],
@@ -196,14 +205,15 @@ export const myProjects: Project[] = [
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
-    title: "JURHAM - Stock Analysis & Trading Journal",
+    key: "jurham",
+    title: "JURHAM - Analisis Saham & Jurnal Trading",
     short_description:
-      "A full-stack FinTech application featuring a custom calculation engine and a personal trading journal to help investors track and analyze their performance.",
+      "Aplikasi FinTech full-stack dengan mesin kalkulasi khusus dan jurnal trading pribadi untuk membantu investor melacak serta menganalisis performa mereka.",
     description:
-      "JURHAM is a personal FinTech tool designed to empower stock market investors with data-driven insights. It provides a powerful calculator for analyzing potential trades and a detailed journal for tracking historical performance, helping users make more informed investment decisions.",
+      "JURHAM adalah alat FinTech pribadi yang dirancang untuk memberdayakan investor pasar saham dengan wawasan berbasis data. Aplikasi ini menyediakan kalkulator kuat untuk menganalisis potensi trading dan jurnal detail untuk melacak performa historis, membantu pengguna membuat keputusan investasi yang lebih tepat.",
     role: "Full-Stack Developer",
     role_description:
-      "As the sole full-stack developer, I was responsible for the entire JURHAM application. I engineered the complex calculation logic on the back-end, designed the database schema for the trade journal, and developed the entire front-end interface in React to bring the tool to life.",
+      "Sebagai satu-satunya full-stack developer, saya bertanggung jawab atas seluruh aplikasi JURHAM. Saya merancang logika kalkulasi kompleks di backend, mendesain skema database untuk jurnal trading, dan mengembangkan seluruh antarmuka front-end di React untuk mewujudkan alat ini.",
     site_url: "https://jurham.id",
     repo_url: "",
     tech_stacks: ["JavaScript", "React", "Laravel", "PHP", "MySQL"],
@@ -214,14 +224,15 @@ export const myProjects: Project[] = [
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
-    title: "Meetup Platform - First Next.js Application",
+    key: "meetup",
+    title: "Platform Meetup - Aplikasi Next.js Pertama",
     short_description:
-      "A foundational project I built to master the core features of Next.js, including server-side rendering (SSR), file-based routing, and deployment on Vercel.",
+      "Proyek dasar yang saya bangun untuk menguasai fitur inti Next.js, termasuk server-side rendering (SSR), routing berbasis file, dan deployment di Vercel.",
     description:
-      "This Meetup application was my first hands-on project with the Next.js framework. The primary goal was to move beyond tutorials and gain practical, real-world experience in building a full, albeit simple, server-rendered React application from scratch.",
+      "Aplikasi Meetup ini adalah proyek pertama saya yang saya bangun secara langsung dengan framework Next.js. Tujuan utamanya adalah melampaui tutorial dan mendapatkan pengalaman praktis di dunia nyata dalam membangun aplikasi React yang sepenuhnya server-rendered dari nol, meskipun sederhana.",
     role: "Sole Developer",
     role_description:
-      "I was responsible for the entire development process, from setting up the Next.js environment to building the UI components and deploying the final product.",
+      "Saya bertanggung jawab atas seluruh proses pengembangan, mulai dari menyiapkan lingkungan Next.js, membangun komponen UI, hingga mendeploy produk akhir.",
     site_url: "https://nextjs-course-rosy-xi.vercel.app/",
     repo_url: "https://github.com/Faris-Rafi/meetup-app-next-js",
     tech_stacks: ["JavaScript", "Next.js", "MongoDB"],
@@ -232,14 +243,15 @@ export const myProjects: Project[] = [
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
-    title: "Vanilla JS E-commerce Cart",
+    key: "ecommerce",
+    title: "Keranjang Belanja E-commerce Vanilla JS",
     short_description:
-      "A classic e-commerce product page and cart functionality built with pure JavaScript, completed as a challenge from Frontend Mentor.",
+      "Halaman produk e-commerce klasik dan fungsi keranjang belanja yang dibangun dengan JavaScript murni, diselesaikan sebagai tantangan dari Frontend Mentor.",
     description:
-      "This project is a solution to a popular challenge from Frontend Mentor, a platform that provides professional design specs for developers to build. The goal was to create a responsive and interactive product page with a fully functional shopping cart, using only fundamental web technologies: HTML, CSS, and pure JavaScript.",
+      "Proyek ini adalah solusi untuk tantangan populer dari Frontend Mentor, platform yang menyediakan spesifikasi desain profesional bagi developer untuk dibuat. Tujuannya adalah membuat halaman produk yang responsif dan interaktif dengan keranjang belanja yang berfungsi penuh, hanya menggunakan teknologi web dasar: HTML, CSS, dan JavaScript murni.",
     role: "Sole Developer",
     role_description:
-      "As a Frontend Mentor challenge, I was responsible for the entire implementation, from writing the semantic HTML structure to styling with CSS and programming all the interactive logic with JavaScript.",
+      "Sebagai tantangan Frontend Mentor, saya bertanggung jawab atas seluruh implementasi, mulai dari menulis struktur HTML semantik, styling dengan CSS, hingga memrogram semua logika interaktif dengan JavaScript.",
     site_url: "https://faris-rafi.github.io/product-list-with-cart-main_frontend-mentor/",
     repo_url: "https://github.com/Faris-Rafi/product-list-with-cart-main_frontend-mentor",
     tech_stacks: ["JavaScript"],
@@ -250,14 +262,15 @@ export const myProjects: Project[] = [
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
-    title: "Hotel Booking - Content Management System",
+    key: "hotel",
+    title: "Pemesanan Hotel - Sistem Manajemen Konten",
     short_description:
-      "The full-stack administrative dashboard I developed for a team-based hotel booking platform, enabling staff to manage all site content and operations.",
+      "Dashboard administratif full-stack yang saya kembangkan untuk platform pemesanan hotel berbasis tim, memungkinkan staf mengelola seluruh konten dan operasi situs.",
     description:
-      "As my first major project in web development, building a complete hotel booking and management solution. The system consists of a public-facing website for guest bookings and a comprehensive Content Management System (CMS) that I developed for hotel staff.",
+      "Ini adalah proyek web besar pertama saya, yaitu membangun solusi lengkap untuk pemesanan hotel dan manajemen. Sistem ini terdiri dari website untuk tamu melakukan pemesanan dan Sistem Manajemen Konten (CMS) yang saya kembangkan untuk staf hotel.",
     role: "Sole Developer",
     role_description:
-      "I was reponsible for entire application from the ground up using PHP and Vanilla JavaScript, this involved creating the entire front-end with Vanilla JavaScript, HTML, and CSS to provide an intuitive interface for staff, designing database schema and Building back-end logic with PHP to handle all functions.",
+      "Saya bertanggung jawab atas seluruh aplikasi dari awal hingga akhir menggunakan PHP dan JavaScript murni. Proses ini mencakup pembuatan seluruh front-end dengan JavaScript murni, HTML, dan CSS untuk menyediakan antarmuka yang intuitif bagi staf, merancang skema database, dan membangun logika backend dengan PHP untuk menangani semua fungsi.",
     site_url: "",
     repo_url: "https://github.com/Faris-Rafi/Hotel-Booking-System-Website",
     tech_stacks: ["JavaScript", "PHP", "MySQL"],

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Skeleton } from "./ui/skeleton";
 import { motion } from "framer-motion";
 import moment from "moment";
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { mySkills, Skill } from "@/lib/data";
@@ -15,6 +16,7 @@ type CardItem = {
 };
 
 export default function About() {
+  const t = useTranslations();
   const [contributionData, setContributionData] = useState<number>(0);
   const [isLoading, setLoading] = useState(false);
 
@@ -25,21 +27,21 @@ export default function About() {
 
   const cardItems: CardItem[] = [
     {
-      name: "Projects Completed",
+      name: t("about.stats.project"),
       count: "10",
     },
     {
-      name: "Years Experience",
+      name: t("about.stats.years"),
       count: dateExp.fromNow().replace(/[^0-9]/g, ""),
     },
     {
-      name: "Technologies",
+      name: t("about.stats.technologies"),
       count: (
         mySkills.length - (lastDigitTechnology ? +lastDigitTechnology : 0)
       ).toString(),
     },
     {
-      name: "GitHub Contributions",
+      name: t("about.stats.contributions"),
       count: (
         contributionData - (lastDigitContribution ? +lastDigitContribution : 0)
       ).toString(),
@@ -123,7 +125,7 @@ export default function About() {
             transition={{ duration: 0.4, ease: "easeOut" }}
             className="text-4xl md:text-5xl font-semibold"
           >
-            About Me
+            {t("about.title")}
           </motion.h2>
         </div>
         <motion.div
@@ -135,19 +137,8 @@ export default function About() {
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
             <div className="flex flex-col justify-center items-center gap-4">
-              <p>
-                My passion for web development ignited when I architected and
-                built a comprehensive hotel booking system from the ground up.
-                That foundational experience in vanilla JavaScript and PHP
-                sparked a drive to master the modern web.
-              </p>
-              <p>
-                Now, I&apos;m a Full-Stack Developer who specializes in crafting
-                exceptional front-end experiences. I build fast, intuitive, and
-                high-quality applications using React, combining my eye for
-                design with a strong understanding of back-end architecture to
-                bring ideas to life.
-              </p>
+              <p>{t("about.description1")}</p>
+              <p>{t("about.description2")}</p>
             </div>
             <div className="grid grid-cols-2 gap-4 w-full">
               {isLoading ? (
@@ -180,7 +171,7 @@ export default function About() {
             transition={{ duration: 0.4, ease: "easeOut" }}
             className="text-xl md:text-2xl font-semibold"
           >
-            Technical Skills
+            {t("about.skill_title")}
           </motion.h4>
         </div>
         <motion.div

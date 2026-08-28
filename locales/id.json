@@ -1,0 +1,159 @@
+{
+  "nav": {
+    "about": "Tentang",
+    "projects": "Proyek",
+    "experience": "Pengalaman",
+    "contact": "Kontak",
+    "resume": "Resume"
+  },
+  "common": {
+    "scroll_explore": "Scroll untuk menjelajah",
+    "show_more": "Lihat Lebih Banyak",
+    "download_ios": "Unduh iOS",
+    "download_android": "Unduh Android",
+    "app_unavailable": "Aplikasi Tidak Tersedia",
+    "my_role": "Peran Saya",
+    "tech_stack": "Teknologi",
+    "your_full_name": "Nama lengkap Anda",
+    "your_email": "alamat.email@contoh.com",
+    "about_subject": "Tentang apa ini?",
+    "project_message": "Ceritakan tentang proyek, ide, atau cukup sapa saya..."
+  },
+  "hero": {
+    "sub": "Mid-Level Full-Stack Developer yang terspesialisasi dalam membangun sistem backend yang andal dan antarmuka frontend berkinerja tinggi",
+    "buttons": {
+      "project": "Lihat Karya",
+      "contact": "Hubungi Saya"
+    }
+  },
+  "about": {
+    "title": "Tentang saya",
+    "description1": "Semangat saya dalam pengembangan web muncul saat saya merancang dan membangun sistem pemesanan hotel yang komprehensif dari nol. Pengalaman dasar ini dalam JavaScript murni dan PHP memicu dorongan untuk menguasai web modern.",
+    "description2": "Saat ini, saya adalah Full-Stack Developer yang mengkhususkan diri dalam menciptakan pengalaman front-end yang luar biasa. Saya membangun aplikasi yang cepat, intuitif, dan berkualitas tinggi menggunakan React, dengan kombinasi kepekaan terhadap desain dan pemahaman kuat tentang arsitektur back-end untuk mewujudkan ide menjadi nyata.",
+    "stats": {
+      "project": "Proyek yang Selesai",
+      "years": "Tahun Pengalaman",
+      "technologies": "Teknologi",
+      "contributions": "Kontribusi GitHub"
+    },
+    "skill_title": "Keahlian Teknis"
+  },
+  "projects": {
+    "title": "Proyek Unggulan",
+    "buttons": {
+      "site": "Lihat Situs",
+      "unavailable": "Situs Tidak Tersedia",
+      "repo": "Lihat Repo"
+    },
+    "projects_list": {
+      "sklik": {
+        "title": "Sklik - Platform Pemendek URL Bermerek & Analitik",
+        "short_description": "Platform SaaS berperforma tinggi yang menawarkan tautan pendek bermerek, routing domain kustom, analitik klik real-time, dan kontrol akses berbasis peran.",
+        "description": "sklik.id adalah platform SaaS pemendek URL dan manajemen tautan produksi yang dibuat untuk kampanye, pelacakan konten, dan analitik mendalam. Platform ini memungkinkan pengguna mengubah URL panjang menjadi tautan pendek bermerek, menempelkan domain khusus, dan memantau performa lalu lintas secara real-time.",
+        "role_description": "Saya memimpin arsitektur dan implementasi full-stack end-to-end platform ini. Di backend, saya merancang routing RESTful berperforma tinggi untuk pengalihan tautan, pemetaan domain kustom, dan penyimpanan data menggunakan Laravel dan MySQL. Di frontend, saya membangun dashboard analitik dan antarmuka manajemen yang responsif dan real-time dengan React dan TypeScript. Selain itu, saya juga mengonfigurasi infrastruktur deployment produksi menggunakan reverse proxy Nginx dan Cloudflare untuk CDN caching dan SSL."
+      },
+      "idcpns_mobile": {
+        "title": "IDCPNS - Aplikasi Mobile",
+        "short_description": "Aplikasi mobile untuk layanan belajar, tryout, dan bimbingan untuk mempersiapkan ujian CPNS dan tes akademi pegawai negeri.",
+        "description": "IDCPNS adalah aplikasi yang menawarkan layanan belajar, tryout, dan bimbingan untuk membantu Anda mempersiapkan ujian CPNS dan tes akademi pegawai negeri. IDCPNS juga menyediakan informasi, materi, soal, tryout online, dan bimbingan gratis untuk membantu Anda mempersiapkan proses seleksi CPNS dan tes akademi pegawai negeri.",
+        "role_description": "Sebagai lead full-stack developer pada proyek ini, saya bertanggung jawab dalam memimpin pelacakan tugas harian, menetapkan target sprint, dan membagi modul fitur yang disesuaikan dengan kemampuan tim agar momentum rilis tetap terjaga. Saya memastikan sinkronisasi yang mulus antara backend Laravel/React dan aplikasi mobile Flutter untuk autentikasi pengguna, pemrosesan pembayaran (Xendit/Midtrans), dan modul penilaian. Saya juga mengambil penuh kepemilikan kodebase aplikasi mobile Flutter setelah ada realokasi tim."
+      },
+      "samuji": {
+        "title": "SAMUJI - Sistem Manajemen Penilaian & Ujian Sekolah",
+        "short_description": "Platform ujian berbasis web dan mobile yang dirancang khusus untuk kebutuhan sekolah di Indonesia.",
+        "description": "SAMUJI adalah platform ujian berbasis web dan mobile yang dirancang khusus untuk kebutuhan sekolah di Indonesia. Dengan SAMUJI, guru dapat membuat soal ujian, mengatur waktu, memantau siswa, dan memperoleh nilai secara otomatis.",
+        "role_description": "Saya bertanggung jawab atas seluruh arsitektur dan pengembangan front-end Platform SAMUJI. Saya mengembangkan semua antarmuka pengguna dan logika aplikasi untuk lima peran pengguna yang berbeda menggunakan React dan TypeScript. Saya bekerja sama erat dengan developer back-end untuk mendefinisikan kebutuhan API dan mengintegrasikannya dengan API Laravel."
+      },
+      "belajarpppk": {
+        "title": "BelajarPPPK - Platform E-Learning",
+        "short_description": "Website untuk layanan belajar, tryout, dan bimbingan untuk mempersiapkan ujian PPPK Indonesia.",
+        "description": "BELAJARPPPK adalah website yang menawarkan layanan belajar, tryout, dan bimbingan untuk membantu Anda mempersiapkan ujian PPPK Indonesia. BELAJARPPPK juga menyediakan informasi, materi, soal, tryout online, dan bimbingan gratis untuk membantu Anda mempersiapkan proses seleksi pegawai pemerintah dengan perjanjian kerja (PPPK).",
+        "role_description": "Sebagai full-stack developer pada proyek ini, saya bertanggung jawab atas seluruh siklus pengembangan. Ini termasuk merancang dan membangun front-end React, mengembangkan API back-end dan struktur database, serta yang paling penting, mengintegrasikan gateway pembayaran pihak ketiga untuk menangani semua transaksi."
+      },
+      "idcpns": {
+        "title": "IDCPNS - Platform E-Learning",
+        "short_description": "Website untuk layanan belajar, tryout, dan bimbingan untuk mempersiapkan ujian CPNS dan tes akademi pegawai negeri.",
+        "description": "IDCPNS adalah website yang menawarkan layanan belajar, tryout, dan bimbingan untuk membantu Anda mempersiapkan ujian CPNS dan tes akademi pegawai negeri. IDCPNS juga menyediakan informasi, materi, soal, tryout online, dan bimbingan gratis untuk membantu Anda mempersiapkan proses seleksi CPNS dan tes akademi pegawai negeri.",
+        "role_description": "Sebagai full-stack developer pada proyek ini, saya bertanggung jawab atas seluruh siklus pengembangan. Ini termasuk merancang dan membangun front-end React, mengembangkan API back-end dan struktur database, serta yang paling penting, mengintegrasikan gateway pembayaran pihak ketiga untuk menangani semua transaksi."
+      },
+      "cms_belajarpppk": {
+        "title": "BelajarPPPK - Admin & Sistem Manajemen Konten",
+        "short_description": "Sistem manajemen konten yang dibangun untuk Website BelajarPPPK.",
+        "description": "Sistem manajemen konten yang dibangun untuk Website BelajarPPPK. BELAJARPPPK adalah website yang menawarkan layanan belajar, tryout, dan bimbingan untuk membantu Anda mempersiapkan ujian PPPK Indonesia.",
+        "role_description": "Sebagai full-stack developer pada proyek ini, saya bertanggung jawab atas seluruh siklus pengembangan. Pekerjaan saya meliputi merancang skema database untuk mengelola semua konten platform, membangun API back-end dengan PHP dan Laravel untuk menangani semua operasi CRUD (Create, Read, Update, Delete), dan mengembangkan antarmuka pengguna yang responsif dan intuitif dengan React untuk administrator."
+      },
+      "cms_idcpns": {
+        "title": "IDCPNS - Admin & Sistem Manajemen Konten",
+        "short_description": "Sistem manajemen konten yang dibangun untuk Website IDCPNS.",
+        "description": "Sistem manajemen konten yang dibangun untuk Website IDCPNS. IDCPNS adalah website yang menawarkan layanan belajar, tryout, dan bimbingan untuk membantu Anda mempersiapkan ujian CPNS dan tes akademi pegawai negeri.",
+        "role_description": "Sebagai full-stack developer pada proyek ini, saya bertanggung jawab atas seluruh siklus pengembangan. Pekerjaan saya meliputi merancang skema database untuk mengelola semua konten platform, membangun API back-end dengan PHP dan Laravel untuk menangani semua operasi CRUD (Create, Read, Update, Delete), dan mengembangkan antarmuka pengguna yang responsif dan intuitif dengan React untuk administrator."
+      },
+      "cms_eksam": {
+        "title": "EKSAM - Admin & Sistem Manajemen Konten",
+        "short_description": "Sistem manajemen konten yang dibangun untuk Website EKSAM.",
+        "description": "Sistem manajemen konten yang dibangun untuk Website EKSAM. EKSAM adalah platform layanan pembelajaran yang bertujuan menjadi pendamping belajar terbaik di bidang pilihan Anda, dengan misi menyediakan materi pembelajaran berkualitas tinggi dengan relevansi yang akurat.",
+        "role_description": "Sebagai full-stack developer pada proyek ini, saya bertanggung jawab atas seluruh siklus pengembangan. Pekerjaan saya meliputi merancang skema database untuk mengelola semua konten platform, membangun API back-end dengan PHP dan Laravel untuk menangani semua operasi CRUD (Create, Read, Update, Delete), dan mengembangkan antarmuka pengguna yang responsif dan intuitif dengan React untuk administrator."
+      },
+      "jurham": {
+        "title": "JURHAM - Analisis Saham & Jurnal Trading",
+        "short_description": "Aplikasi FinTech full-stack dengan mesin kalkulasi khusus dan jurnal trading pribadi untuk membantu investor melacak dan menganalisis performa mereka.",
+        "description": "JURHAM adalah alat FinTech pribadi yang dirancang untuk memberdayakan investor pasar saham dengan wawasan berbasis data. Aplikasi ini menyediakan kalkulator yang kuat untuk menganalisis potensi perdagangan dan jurnal rinci untuk melacak performa historis, membantu pengguna membuat keputusan investasi yang lebih tepat.",
+        "role_description": "Sebagai satu-satunya full-stack developer, saya bertanggung jawab atas seluruh aplikasi JURHAM. Saya merancang logika kalkulasi kompleks di back-end, mendesain skema database untuk jurnal perdagangan, dan mengembangkan seluruh antarmuka front-end di React untuk mewujudkan alat ini."
+      },
+      "meetup": {
+        "title": "Platform Meetup - Aplikasi Next.js Pertama",
+        "short_description": "Proyek dasar yang saya bangun untuk menguasai fitur inti Next.js, termasuk server-side rendering (SSR), routing berbasis file, dan deployment di Vercel.",
+        "description": "Aplikasi Meetup ini adalah proyek latihan pertama saya dengan framework Next.js. Tujuan utamanya adalah melampaui tutorial dan mendapatkan pengalaman praktis di dunia nyata dalam membangun aplikasi React yang sepenuhnya server-rendered dari nol, meskipun sederhana.",
+        "role_description": "Saya bertanggung jawab atas seluruh proses pengembangan, mulai dari menyiapkan lingkungan Next.js hingga membangun komponen UI dan mendeploy produk akhir."
+      },
+      "ecommerce": {
+        "title": "Keranjang Belanja E-commerce Vanilla JS",
+        "short_description": "Halaman produk e-commerce klasik dan fungsi keranjang belanja yang dibangun dengan JavaScript murni, diselesaikan sebagai tantangan dari Frontend Mentor.",
+        "description": "Proyek ini adalah solusi untuk tantangan populer dari Frontend Mentor, platform yang menyediakan spesifikasi desain profesional bagi developer untuk dibuat. Tujuannya adalah membuat halaman produk yang responsif dan interaktif dengan keranjang belanja yang berfungsi penuh, hanya menggunakan teknologi web dasar: HTML, CSS, dan JavaScript murni.",
+        "role_description": "Sebagai tantangan Frontend Mentor, saya bertanggung jawab atas seluruh implementasi, mulai dari menulis struktur HTML semantik hingga styling dengan CSS dan memprogram semua logika interaktif dengan JavaScript."
+      },
+      "hotel": {
+        "title": "Pemesanan Hotel - Sistem Manajemen Konten",
+        "short_description": "Dashboard administratif full-stack yang saya kembangkan untuk platform pemesanan hotel berbasis tim, memungkinkan staf mengelola semua konten dan operasi situs.",
+        "description": "Ini adalah proyek web besar pertama saya, yaitu membangun solusi pemesanan dan manajemen hotel yang lengkap. Sistem ini terdiri dari website yang ditujukan untuk tamu untuk melakukan pemesanan dan Sistem Manajemen Konten (CMS) yang saya kembangkan untuk staf hotel.",
+        "role_description": "Saya bertanggung jawab atas seluruh aplikasi dari awal hingga akhir menggunakan PHP dan JavaScript murni. Ini melibatkan pembuatan seluruh front-end dengan JavaScript murni, HTML, dan CSS untuk menyediakan antarmuka yang intuitif bagi staf, merancang skema database, dan membangun logika back-end dengan PHP untuk menangani semua fungsi."
+      }
+    }
+  },
+  "experience": {
+    "title": "Pengalaman Saya",
+    "experiences": {
+      "eksam": {
+        "company": "PT Eksam Digital Edukasi",
+        "date_range": "Feb 2023 — Sekarang",
+        "description": "Merancang aplikasi web menggunakan Laravel, React, dan Inertia.js sambil mengelola pelacakan tugas harian, target sprint, dan alokasi fitur developer. Mengambil kepemilikan penuh atas aplikasi mobile Flutter saat terjadi realokasi tim untuk menyelesaikan bug manajemen state kritis, ketidakcocokan payload API, dan menyampaikan rilis yang siap produksi."
+      },
+      "smk": {
+        "company": "Pekerjaan Proyek di SMK Negeri 2 Cimahi",
+        "date_range": "Mar 2022 — Apr 2022",
+        "description": "Mengembangkan platform manajemen pemesanan hotel berbasis web dengan mesin perhitungan otomatis dan laporan dinamis. Menyusun skema database yang bersih dan mengoptimalkan query backend untuk memastikan interaksi pengguna yang lancar di seluruh modul."
+      }
+    }
+  },
+  "contact": {
+    "title": "Hubungi Saya",
+    "form_card": {
+      "title": "Kirim Pesan",
+      "subtitle": "Isi formulir di bawah ini dan saya akan segera membalas Anda.",
+      "name": "Nama",
+      "email": "Email",
+      "subject": "Subjek",
+      "message": "Pesan",
+      "button": "Kirim Pesan",
+      "unvalidated": "tidak boleh kosong",
+      "success": "Terima kasih! Pesan Anda berhasil terkirim.",
+      "error": "Terjadi kesalahan. Silakan coba kirim email langsung kepada saya."
+    },
+    "direct": {
+      "title": "Atau Hubungi Saya Secara Langsung"
+    }
+  },
+  "footer": {
+    "portfolio": "Portofolio - MFR"
+  }
+}

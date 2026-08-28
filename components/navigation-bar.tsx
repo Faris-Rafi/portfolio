@@ -10,6 +10,8 @@ import {
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
+import { useLocale, useTranslations } from "next-intl";
+import { useRouter, usePathname } from "next/navigation";
 
 type NavbarItem = {
   name: string;
@@ -18,7 +20,14 @@ type NavbarItem = {
 };
 
 export default function NavigationBar() {
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+
   const { scrollY } = useScroll();
+
+  const isID = locale === "id";
+  const t = useTranslations();
   const [hidden, setHidden] = useState(false);
   const [isDownloadLoading, setDownloadLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -49,27 +58,42 @@ export default function NavigationBar() {
 
   const navbarItems: NavbarItem[] = [
     {
-      name: "About",
+      name: t("nav.about"),
       link: "#about-section",
       isActive: false,
     },
     {
-      name: "Projects",
+      name: t("nav.projects"),
       link: "#projects-section",
       isActive: false,
     },
     {
-      name: "Contact",
+      name: t("nav.experience"),
+      link: "#experience-section",
+      isActive: false,
+    },
+    {
+      name: t("nav.contact"),
       link: "#contact-section",
       isActive: false,
     },
   ];
 
+  const handleToggle = () => {
+    const nextLocale = isID ? "en" : "id";
+
+    const newPath = pathname.replace(`/${locale}`, `/${nextLocale}`);
+
+    router.replace(newPath);
+  };
+
   const downloadPdf = async () => {
     setDownloadLoading(true);
 
     try {
-      const response = await fetch("/resume/resume.pdf");
+      const response = await fetch(
+        isID ? "/resume/resume_id.pdf" : "/resume/resume_en.pdf",
+      );
       const blob = await response.blob();
       const blobUrl = URL.createObjectURL(blob);
 
@@ -126,14 +150,44 @@ export default function NavigationBar() {
               </Link>
             ))}
           </div>
-          <div className="w-full max-w-3xs justify-end hidden md:flex">
+          <div className="w-full max-w-3xs justify-end items-center hidden md:flex gap-4 cursor-pointer">
+            <button
+              onClick={handleToggle}
+              className="relative flex items-center h-8 w-20 rounded-full border bg-accent p-0 overflow-hidden select-none focus:outline-none focus:ring-2 focus:ring-cyan-400/50"
+              aria-label="Toggle language"
+            >
+              {/* Sliding Active White Pill */}
+              <motion.div
+                className="absolute top-0 bottom-0 w-1/2 rounded-full bg-white shadow-sm"
+                animate={{ left: isID ? "0%" : "50%" }}
+                transition={{ type: "spring", stiffness: 400, damping: 30 }}
+              />
+
+              {/* ID Label */}
+              <span
+                className={`relative z-10 w-1/2 text-xs font-bold font-mono transition-colors duration-200 text-center ${
+                  isID ? "text-cyan-900" : "text-white/80 hover:text-white"
+                }`}
+              >
+                ID
+              </span>
+
+              {/* EN Label */}
+              <span
+                className={`relative z-10 w-1/2 text-xs font-bold font-mono transition-colors duration-200 text-center ${
+                  !isID ? "text-cyan-900" : "text-white/80 hover:text-white"
+                }`}
+              >
+                EN
+              </span>
+            </button>
             <Button
               variant="outline"
               className="hover:border-primary transition-all duration-300 hover:shadow-[var(--shadow-glow)]"
               onClick={() => downloadPdf()}
               disabled={isDownloadLoading}
             >
-              Resume{" "}
+              {t("nav.resume")}{" "}
               {isDownloadLoading ? (
                 <Loader2 className="animate-spin" />
               ) : (
@@ -204,7 +258,7 @@ export default function NavigationBar() {
                     onClick={closeMenu}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-cyan-500/10 transition"
                   >
-                    <span>About</span>
+                    <span>{t("nav.about")}</span>
                   </a>
 
                   {/* Projects Link */}
@@ -213,7 +267,16 @@ export default function NavigationBar() {
                     onClick={closeMenu}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-cyan-500/10 transition"
                   >
-                    <span>Projects</span>
+                    <span>{t("nav.projects")}</span>
+                  </a>
+
+                  {/* Experience Link */}
+                  <a
+                    href="#contact-section"
+                    onClick={closeMenu}
+                    className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-cyan-500/10 transition"
+                  >
+                    <span>{t("nav.experience")}</span>
                   </a>
 
                   {/* Contact Link */}
@@ -222,8 +285,47 @@ export default function NavigationBar() {
                     onClick={closeMenu}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-cyan-500/10 transition"
                   >
-                    <span>Contact</span>
+                    <span>{t("nav.contact")}</span>
                   </a>
+
+                  <button
+                    onClick={handleToggle}
+                    className="relative flex items-center h-8 w-20 rounded-full border bg-accent p-0 overflow-hidden select-none focus:outline-none focus:ring-2 focus:ring-cyan-400/50"
+                    aria-label="Toggle language"
+                  >
+                    {/* Sliding Active White Pill */}
+                    <motion.div
+                      className="absolute top-0 bottom-0 w-1/2 rounded-full bg-white shadow-sm"
+                      animate={{ left: isID ? "0%" : "50%" }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 30,
+                      }}
+                    />
+
+                    {/* ID Label */}
+                    <span
+                      className={`relative z-10 w-1/2 text-xs font-bold font-mono transition-colors duration-200 text-center ${
+                        isID
+                          ? "text-cyan-900"
+                          : "text-white/80 hover:text-white"
+                      }`}
+                    >
+                      ID
+                    </span>
+
+                    {/* EN Label */}
+                    <span
+                      className={`relative z-10 w-1/2 text-xs font-bold font-mono transition-colors duration-200 text-center ${
+                        !isID
+                          ? "text-cyan-900"
+                          : "text-white/80 hover:text-white"
+                      }`}
+                    >
+                      EN
+                    </span>
+                  </button>
 
                   <Button
                     variant="outline"
@@ -233,7 +335,7 @@ export default function NavigationBar() {
                     className="border-primary! text-primary"
                     disabled={isDownloadLoading}
                   >
-                    Resume{" "}
+                    {t("nav.resume")}{" "}
                     {isDownloadLoading ? (
                       <Loader2 className="animate-spin" />
                     ) : (

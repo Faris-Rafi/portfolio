@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Card, CardContent } from "./ui/card";
 import { Placeholder } from "./ui/placeholder";
 import { Button } from "./ui/button";
@@ -12,6 +13,7 @@ import useWindowSize from "@/hooks/useWindowSize";
 import Image from "next/image";
 
 export default function Projects() {
+  const t = useTranslations();
   const [projectId, setProjectId] = useState<number>(0);
   const [isProjectOpen, setProjectOpen] = useState(false);
   const [itemsToShow, setItemsToShow] = useState(9);
@@ -43,6 +45,15 @@ export default function Projects() {
     }
   };
 
+  const getProjectTranslation = (
+    project: (typeof myProjects)[number],
+    field: "title" | "short_description" | "description" | "role_description",
+  ) => {
+    return (
+      t(`projects.projects_list.${project.key}.${field}`) || project[field]
+    );
+  };
+
   const projectCards = () => {
     return myProjects.slice(0, itemsToShow).map((project) => (
       <motion.div
@@ -70,9 +81,11 @@ export default function Projects() {
               <Placeholder className="border border-black stroke-black dark:stroke-neutral-100/20 w-full h-52" />
             )}
             <div className="flex-grow">
-              <p className="my-2 font-bold">{project.title}</p>
+              <p className="my-2 font-bold">
+                {getProjectTranslation(project, "title")}
+              </p>
               <small className="text-muted-foreground">
-                {project.short_description}
+                {getProjectTranslation(project, "short_description")}
               </small>
             </div>
             <div className="flex flex-wrap items-center gap-2 mt-4">
@@ -129,11 +142,11 @@ export default function Projects() {
                         window.open(project.site_url, "_blank");
                       }}
                     >
-                      View Site
+                      {t("projects.buttons.site")}
                     </Button>
                   ) : (
                     <Button variant="secondary" disabled>
-                      Site Unavailable
+                      {t("projects.buttons.unavailable")}
                     </Button>
                   )}
                   {project.repo_url && (
@@ -143,7 +156,7 @@ export default function Projects() {
                         window.open(project.repo_url, "_blank");
                       }}
                     >
-                      View Repo
+                      {t("projects.buttons.repo")}
                     </Button>
                   )}
                 </>
@@ -166,7 +179,7 @@ export default function Projects() {
             transition={{ duration: 0.4, ease: "easeOut" }}
             className="text-4xl md:text-5xl font-semibold"
           >
-            Featured Projects
+            {t("projects.title")}
           </motion.h2>
         </div>
         <div className="flex justify-center items-center mt-20 w-full">
@@ -192,17 +205,19 @@ export default function Projects() {
         {myProjects.length > itemsToShow && (
           <div className="flex justify-center items-center mt-10">
             <Button variant="outline" className="p-6" onClick={handleShowMore}>
-              Show More
+              {t("common.show_more")}
             </Button>
           </div>
         )}
       </div>
 
-      <ProjectDialog
-        isOpen={isProjectOpen}
-        setOpen={setProjectOpen}
-        projectId={projectId}
-      />
+      {projectId && isProjectOpen && (
+        <ProjectDialog
+          isOpen={isProjectOpen}
+          setOpen={setProjectOpen}
+          projectId={projectId}
+        />
+      )}
     </section>
   );
 }

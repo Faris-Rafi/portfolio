@@ -2,6 +2,7 @@
 
 import { ArrowDown, Github, Linkedin, LucideIcon, Mail } from "lucide-react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Button } from "./ui/button";
 
 type SosmedLink = {
@@ -11,6 +12,7 @@ type SosmedLink = {
 };
 
 export default function Hero() {
+  const t = useTranslations();
   const sosmedLinks: SosmedLink[] = [
     { icon: Github, href: "https://github.com/Faris-Rafi", label: "GitHub" },
     {
@@ -40,9 +42,9 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 1 }}
-            className="text-lg md:text-xl text-center mt-5"
+            className="text-lg md:text-xl text-center mt-5 max-w-3xl"
           >
-            Full-Stack Developer with a Passion for Front-End Excellence
+            {t("hero.sub")}
           </motion.p>
         </div>
         <motion.div
@@ -75,13 +77,13 @@ export default function Hero() {
             className="px-8 py-6"
             onClick={() => (window.location.href = "#projects-section")}
           >
-            View Work
+            {t("hero.buttons.project")}
           </Button>
           <Button
             className="px-8 py-6"
             onClick={() => (window.location.href = "#contact-section")}
           >
-            Contact Me
+            {t("hero.buttons.contact")}
           </Button>
         </motion.div>
 
@@ -93,7 +95,7 @@ export default function Hero() {
         >
           <div className="flex flex-col items-center">
             <span className="text-sm text-muted-foreground mb-2">
-              Scroll to explore
+              {t("common.scroll_explore")}
             </span>
             <ArrowDown className="h-6 w-6 text-primary animate-bounce" />
           </div>

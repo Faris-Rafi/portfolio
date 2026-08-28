@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   Carousel,
   type CarouselApi,
@@ -32,6 +33,7 @@ export default function ProjectDialog({
   setOpen: (open: boolean) => void;
   projectId: number;
 }) {
+  const t = useTranslations();
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [count, setCount] = useState(0);
@@ -58,6 +60,15 @@ export default function ProjectDialog({
   const handleImageClick = (imgIndex: number) => {
     setIndex(imgIndex);
     setLBOpen(true);
+  };
+
+  const getProjectTranslation = (
+    field: "title" | "description" | "role_description",
+  ) => {
+    if (!project) return "";
+    return (
+      t(`projects.projects_list.${project.key}.${field}`) || project[field]
+    );
   };
 
   return (
@@ -117,19 +128,26 @@ export default function ProjectDialog({
               />
             ))}
           </div>
-          <DialogTitle className="px-4 text-xl">{project?.title}</DialogTitle>
+          <DialogTitle className="px-4 text-xl">
+            {getProjectTranslation("title")}
+          </DialogTitle>
         </DialogHeader>
         <div className="text-foreground space-y-4 px-4">
-          <p>{project?.description}</p>
+          <p>{getProjectTranslation("description")}</p>
         </div>
 
         <div className="text-foreground space-y-4 px-4 mt-8">
-          <p className="font-bold">My Role : {project?.role}</p>
-          <p>{project?.role_description}</p>
+          <p className="font-bold">
+            {t("common.my_role")} : {project?.role}
+          </p>
+          <p>
+            {t(`projects.projects_list.${project?.key}.role_description`) ||
+              project?.role_description}
+          </p>
         </div>
 
         <div className="text-foreground space-y-4 px-4 mt-8">
-          <p className="font-bold">Tech Stack : </p>
+          <p className="font-bold">{t("common.tech_stack")} : </p>
           <div className="flex flex-wrap items-center gap-2 mt-4">
             {project?.tech_stacks.map((tech, i) => (
               <Badge key={i} className="px-3 py-1 rounded-full" variant="muted">
@@ -152,7 +170,7 @@ export default function ProjectDialog({
                         window.open(project?.ios_url, "_blank");
                       }}
                     >
-                      Download iOS
+                      {t("common.download_ios")}
                     </Button>
                   )}
                   {project?.android_url && (
@@ -162,13 +180,13 @@ export default function ProjectDialog({
                         window.open(project?.android_url, "_blank");
                       }}
                     >
-                      Download Android
+                      {t("common.download_android")}
                     </Button>
                   )}
                 </>
               ) : (
                 <Button variant="secondary" className="mt-4" disabled>
-                  App Unavailable
+                  {t("common.app_unavailable")}
                 </Button>
               )}
             </>
@@ -183,11 +201,11 @@ export default function ProjectDialog({
                     window.open(project?.site_url, "_blank");
                   }}
                 >
-                  View Site
+                  {t("projects.buttons.site")}
                 </Button>
               ) : (
                 <Button variant="secondary" className="mt-4" disabled>
-                  Site Unavailable
+                  {t("projects.buttons.unavailable")}
                 </Button>
               )}
               {project?.repo_url && (
@@ -198,7 +216,7 @@ export default function ProjectDialog({
                     window.open(project?.repo_url, "_blank");
                   }}
                 >
-                  View Repo
+                  {t("projects.buttons.repo")}
                 </Button>
               )}
             </>
