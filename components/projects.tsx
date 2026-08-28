@@ -211,7 +211,7 @@ export default function Projects() {
         )}
       </div>
 
-      {projectId && isProjectOpen && (
+      {isProjectOpen && (
         <ProjectDialog
           isOpen={isProjectOpen}
           setOpen={setProjectOpen}
