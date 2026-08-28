@@ -66,7 +66,7 @@ export const myProjects: Project[] = [
     isAvailable: true,
     type: "company",
     project_type: "web",
-    images: ['/projects/sklik/image-1.png', '/projects/sklik/image-2.png', '/projects/sklik/image-3.png', '/projects/sklik/image-4.png', '/projects/sklik/image-5.png', '/projects/sklik/image-6.png', '/projects/sklik/image-7.png', '/projects/sklik/image-8.png', '/projects/sklik/image-9.png'],
+    images: ['/projects/sklik/image-1.png', '/projects/sklik/image-2.png', '/projects/sklik/image-3.png', '/projects/sklik/image-4.png', '/projects/sklik/image-5.png', '/projects/sklik/image-6.png', '/projects/sklik/image-7.png', '/projects/sklik/image-8.png'],
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
