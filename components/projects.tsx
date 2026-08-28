@@ -113,7 +113,7 @@ export default function Projects() {
                             window.open(project?.ios_url, "_blank");
                           }}
                         >
-                          Download iOS
+                          {t("common.download_ios")}
                         </Button>
                       )}
                       {project?.android_url && (
@@ -122,13 +122,13 @@ export default function Projects() {
                             window.open(project?.android_url, "_blank");
                           }}
                         >
-                          Download Android
+                          {t("common.download_android")}
                         </Button>
                       )}
                     </>
                   ) : (
                     <Button variant="secondary" className="mt-4" disabled>
-                      App Unavailable
+                      {t("common.app_unavailable")}
                     </Button>
                   )}
                 </>

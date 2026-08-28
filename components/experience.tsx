@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { CircleDot } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Badge } from "./ui/badge";
 
 interface ExperienceItem {
   period: string;
@@ -63,17 +64,17 @@ export default function Experience() {
             {experiences.map((item, idx) => (
               <div key={idx} className="relative px-6 py-12 group">
                 {/* Custom Target Node Icon */}
-                <div className="absolute -left-[22px] top-0.5 bg-[#0d1117] text-cyan-400 ring-4 ring-[#0d1117]">
+                <div className="absolute -left-[22px] top-0.5 bg-[#0d1117] text-primary ring-4 ring-[#0d1117]">
                   <CircleDot className="w-5 h-5 fill-cyan-400/20" />
                 </div>
 
                 {/* Date Badge */}
-                <span className="text-xs font-mono font-semibold text-cyan-400">
+                <span className="text-xs font-mono font-semibold text-primary">
                   {t(item.period)}
                 </span>
 
                 {/* Role Title */}
-                <h3 className="text-lg font-bold text-white mt-0.5 group-hover:text-cyan-400 transition-colors">
+                <h3 className="text-lg font-bold text-white mt-0.5 group-hover:text-primary transition-colors">
                   {item.role}
                 </h3>
 
@@ -90,12 +91,13 @@ export default function Experience() {
                 {/* Tech Badges */}
                 <div className="flex flex-wrap gap-2 mt-3.5">
                   {item.skills.map((tech, tIdx) => (
-                    <span
+                    <Badge
                       key={tIdx}
-                      className="px-2.5 py-0.5 text-xs font-mono rounded bg-cyan-400/10 text-cyan-300 border border-cyan-400/20"
+                      className="px-3 py-1 rounded-full"
+                      variant="muted"
                     >
                       {tech}
-                    </span>
+                    </Badge>
                   ))}
                 </div>
               </div>

@@ -20,7 +20,7 @@ export default function About() {
   const [contributionData, setContributionData] = useState<number>(0);
   const [isLoading, setLoading] = useState(false);
 
-  const dateExp = moment("20220601", "YYYYMMDD");
+  const dateExp = moment("20230201", "YYYYMMDD");
 
   const lastDigitTechnology = getLastDigitNumber(mySkills.length);
   const lastDigitContribution = getLastDigitNumber(contributionData);
