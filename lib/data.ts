@@ -163,7 +163,7 @@ export const myProjects: Project[] = [
     isAvailable: true,
     type: "company",
     project_type: "web",
-    images: ['/projects/cms-belajarpppk/image-1.png', '/projects/cms-belajarpppk/image-2.png', '/projects/cms-belajarpppk/image-3.png', '/projects/cms-belajarpppk/image-4.png'],
+    images: ['/projects/cms-belajarpppk/image-1.png'],
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
@@ -182,7 +182,7 @@ export const myProjects: Project[] = [
     isAvailable: false,
     type: "company",
     project_type: "web",
-    images: ['/projects/cms-idcpns/image-1.png', '/projects/cms-idcpns/image-2.png', '/projects/cms-idcpns/image-3.png', '/projects/cms-idcpns/image-4.png'],
+    images: ['/projects/cms-idcpns/image-1.png'],
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
@@ -201,7 +201,7 @@ export const myProjects: Project[] = [
     isAvailable: false,
     type: "company",
     project_type: "web",
-    images: ['/projects/cms-eksam/image-1.png', '/projects/cms-eksam/image-2.png', '/projects/cms-eksam/image-3.png', '/projects/cms-eksam/image-4.png'],
+    images: ['/projects/cms-eksam/image-1.png'],
   },
   {
     id: Date.now() + Math.floor(Math.random() * 100000),
